@@ -16,12 +16,27 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from accounts.views import RegistrationView,LoginView,LogoutView,ForgotPasswordView
+from accounts.views import (
+    RegistrationView,
+    LoginView,
+    LogoutView,
+    ForgotPasswordView,
+)
 
+from course.views import (
+    CourseListView,
+    CourseCreateView,
+    LessonListView,
+    LessonCreateView
+)
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('register/',view=RegistrationView.as_view()),
     path('login/',view=LoginView.as_view()),
     path('logout/',view=LogoutView.as_view()),
-    path('forgot_password/',view=ForgotPasswordView.as_view())
+    path('forgot_password/',view=ForgotPasswordView.as_view()),
+    path('courses/',view=CourseListView.as_view()),
+    path('create_course/',view=CourseCreateView.as_view()),
+    path('lessons/',view=LessonListView.as_view()),
+    path('create_lesson/',view=LessonCreateView.as_view()),
 ]
